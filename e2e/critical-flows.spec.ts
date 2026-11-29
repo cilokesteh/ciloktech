@@ -37,7 +37,7 @@ test("POS demo completes checkout", async ({ page }) => {
 
 test("JasaFlow demo issues a booking token", async ({ page }) => {
   await page.goto("/demo", { waitUntil: "networkidle" });
-  const jasaFlowTab = page.getByRole("button", { name: "✂️ JasaFlow (Booking & Antrean)", exact: true });
+  const jasaFlowTab = page.getByRole("tab", { name: /JasaFlow \(Booking & Antrean\)/ });
   await expect(jasaFlowTab).toBeEnabled();
   await jasaFlowTab.click();
   await expect(page.getByText("JasaFlow Engine (Barbershop & Clinic Booking)")).toBeVisible();

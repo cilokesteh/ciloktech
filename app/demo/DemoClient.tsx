@@ -9,70 +9,108 @@ export default function DemoClient() {
   const isEn = locale === "en";
 
   return (
-    <main id="main-content" className="pt-20 pb-20 bg-white dark:bg-[#0a0a0c] transition-colors duration-300 min-h-screen">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header Hero Demo */}
-        <div className="py-10 md:py-14 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.15em] uppercase bg-amber-900/10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-300 px-3.5 py-1.5 rounded-none mb-4">
-            {isEn ? "Live Product Sandbox" : "Sandbox Produk Interaktif"}
-          </div>
-          <h1 className="text-[32px] md:text-[48px] font-black tracking-tight leading-[1.1] text-gray-900 dark:text-white">
-            {isEn
-              ? "Experience the Engine Before You Order"
-              : "Uji Coba Langsung Sistemnya di Sini"}
-          </h1>
-          <p className="text-[15px] md:text-[16px] text-gray-600 dark:text-gray-400 mt-4 leading-relaxed">
-            {isEn
-              ? "Interact with our core software engines—POS Enterprise and JasaFlow Booking—right in your browser with zero setup or credentials required."
-              : "Coba langsung alur kasir, cetak struk, dan sistem antrean booking. Semua berjalan instan di browser Anda tanpa perlu install aplikasi."}
-          </p>
+    <main
+      id="main-content"
+      className="pt-[72px] pb-20 bg-[var(--background)] transition-colors duration-200 min-h-screen"
+    >
+      {/* Header Hero Demo */}
+      <section className="border-b swiss-line bg-[var(--background)]">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-7 py-10 md:py-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="pop-sticker">
+                  <span className="w-2 h-2 rounded-full bg-[var(--pop-ink)] animate-pulse" aria-hidden="true" />
+                  {isEn ? "Live Product Sandbox" : "Sandbox Produk Interaktif"}
+                </span>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-gray-600 dark:text-gray-400">
+                  {isEn ? "Client-Side Simulation" : "Simulasi Langsung di Browser"}
+                </span>
+              </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[12px] text-gray-500 font-medium">
-            <span className="flex items-center gap-1.5">
-              <span className="text-emerald-500 font-bold">✓</span> {isEn ? "Zero Account Required" : "Tanpa Perlu Akun"}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="text-emerald-500 font-bold">✓</span> {isEn ? "Instant Thermal Preview" : "Preview Struk Thermal Instan"}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="text-emerald-500 font-bold">✓</span> {isEn ? "Realtime State Sync" : "Sinkronisasi State Real-time"}
-            </span>
+              <h1 className="text-[36px] sm:text-[48px] md:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.02] text-gray-950 dark:text-white">
+                {isEn
+                  ? "Experience the Engine Before You Order"
+                  : "Uji Coba Sistem Sebelum Mulai Proyek"}
+              </h1>
+
+              <p className="mt-4 text-[15px] md:text-[17px] text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl">
+                {isEn
+                  ? "Test our production workflows—POS Enterprise checkout with 58mm thermal receipts and JasaFlow slot booking—directly in your browser with zero login required."
+                  : "Simulasikan langsung alur kasir POS Enterprise beserta cetak struk thermal 58mm dan sistem antrean booking JasaFlow tanpa perlu daftar atau install aplikasi."}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 lg:justify-end">
+              {[
+                isEn ? "No Account Needed" : "Tanpa Login",
+                isEn ? "Live Stock Sync" : "Sinkronisasi Stok",
+                isEn ? "58mm Thermal Preview" : "Preview Struk Thermal",
+              ].map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--subtle)] border border-[var(--border)] font-mono text-[11px] font-bold text-gray-800 dark:text-gray-200 whitespace-nowrap"
+                >
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-[var(--accent-text)] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{badge}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* The Sandbox Engine Component */}
-        <div className="mt-4">
-          <DemoSandbox />
-        </div>
+      {/* Main Sandbox Container */}
+      <section className="max-w-[1320px] mx-auto px-5 md:px-7 pt-8 md:pt-10">
+        <DemoSandbox />
 
         {/* Bottom Call to Action */}
-        <div className="mt-16 p-8 rounded-none bg-gray-50 dark:bg-[#121214] border border-gray-200 dark:border-white/10 text-center max-w-3xl mx-auto">
-          <h2 className="text-[20px] font-black text-gray-900 dark:text-white">
-            {isEn ? "Ready to deploy this system for your outlet?" : "Siap menerapkan sistem ini untuk bisnis Anda?"}
-          </h2>
-          <p className="text-[13px] text-gray-600 dark:text-gray-400 mt-2">
-            {isEn
-              ? "Get the full setup deployed to your own Cloudflare/Firebase infrastructure with perpetual ownership."
-              : "Dapatkan paket lengkap terpasang di domain & server Anda sendiri tanpa biaya langganan bulanan."}
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/harga"
-              className="bg-amber-800 hover:bg-amber-900 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-gray-950 font-bold text-[13px] px-6 py-2.5 rounded-none transition"
-            >
-              {isEn ? "View Price & Scope Calculator →" : "Lihat Kalkulator Harga & Scope →"}
+        <div className="mt-12 md:mt-16 pop-card p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="pop-sticker pop-sticker-yellow mb-3">
+              {isEn ? "Ready for Production" : "Siap Pakai untuk Bisnis"}
+            </div>
+            <h2 className="text-[22px] md:text-[28px] font-extrabold tracking-[-0.03em] text-gray-950 dark:text-white">
+              {isEn
+                ? "Want this system tailored to your outlet?"
+                : "Ingin sistem ini dipasang sesuai alur bisnis Anda?"}
+            </h2>
+            <p className="font-mono text-[13px] text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+              {isEn
+                ? "Deployed on your own domain and infrastructure with clean architecture and zero monthly SaaS lock-in."
+                : "Dipasang di domain dan infrastruktur Anda sendiri dengan kepemilikan kode penuh tanpa biaya langganan bulanan."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link href="/harga" className="pop-btn pop-btn-primary">
+              <span>{isEn ? "Scope & Price Calculator" : "Kalkulator Harga & Scope"}</span>
+              <span aria-hidden="true">↗</span>
             </Link>
             <a
               href="https://t.me/ciloktech"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-gray-300 text-gray-900 dark:text-white font-bold text-[13px] px-6 py-2.5 rounded-none transition"
+              className="pop-btn"
             >
-              Chat Telegram @ciloktech
+              <span>Telegram @ciloktech</span>
             </a>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
